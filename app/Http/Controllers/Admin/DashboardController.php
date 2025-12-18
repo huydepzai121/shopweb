@@ -18,7 +18,7 @@ class DashboardController extends Controller
     {
         $stats = [
             'total_orders' => Order::count(),
-            'total_revenue' => Order::where('status', 'completed')->sum('total_amount'),
+            'total_revenue' => Order::where('status', 'delivered')->sum('total'),
             'total_customers' => Customer::count(),
             'active_shippers' => Shipper::where('status', 'active')->count(),
         ];
