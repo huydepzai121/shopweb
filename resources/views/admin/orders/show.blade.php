@@ -46,29 +46,29 @@
                                     @endif
                                 </td>
                                 <td class="text-center">{{ $item->quantity }}</td>
-                                <td class="text-end">{{ number_format($item->price, 0, ',', '.') }}đ</td>
-                                <td class="text-end fw-medium">{{ number_format($item->subtotal, 0, ',', '.') }}đ</td>
+                                <td class="text-end">@currency($item->price)</td>
+                                <td class="text-end fw-medium">@currency($item->subtotal)</td>
                             </tr>
                             @endforeach
                         </tbody>
                         <tfoot class="table-light">
                             <tr>
                                 <td colspan="3" class="text-end">Tạm tính:</td>
-                                <td class="text-end">{{ number_format($order->subtotal, 0, ',', '.') }}đ</td>
+                                <td class="text-end">@currency($order->subtotal)</td>
                             </tr>
                             <tr>
                                 <td colspan="3" class="text-end">Phí vận chuyển:</td>
-                                <td class="text-end">{{ number_format($order->shipping_fee, 0, ',', '.') }}đ</td>
+                                <td class="text-end">@currency($order->shipping_fee)</td>
                             </tr>
                             @if($order->discount > 0)
                             <tr>
                                 <td colspan="3" class="text-end">Giảm giá:</td>
-                                <td class="text-end text-danger">-{{ number_format($order->discount, 0, ',', '.') }}đ</td>
+                                <td class="text-end text-danger">-@currency($order->discount)</td>
                             </tr>
                             @endif
                             <tr>
                                 <td colspan="3" class="text-end fw-bold">Tổng cộng:</td>
-                                <td class="text-end fw-bold text-primary fs-5">{{ number_format($order->total, 0, ',', '.') }}đ</td>
+                                <td class="text-end fw-bold text-primary fs-5">@currency($order->total)</td>
                             </tr>
                         </tfoot>
                     </table>
@@ -141,9 +141,9 @@
                     <dt class="col-sm-5">Mã đơn:</dt>
                     <dd class="col-sm-7"><code>{{ $order->order_number }}</code></dd>
                     <dt class="col-sm-5">Ngày tạo:</dt>
-                    <dd class="col-sm-7">{{ $order->created_at->format('d/m/Y H:i') }}</dd>
+                    <dd class="col-sm-7">@datetime($order->created_at)</dd>
                     <dt class="col-sm-5">Cập nhật:</dt>
-                    <dd class="col-sm-7">{{ $order->updated_at->format('d/m/Y H:i') }}</dd>
+                    <dd class="col-sm-7">@datetime($order->updated_at)</dd>
                 </dl>
             </div>
         </div>

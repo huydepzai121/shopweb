@@ -35,7 +35,7 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between mb-3">
                     <span class="text-muted">Đánh giá</span>
-                    <span><i class="bi bi-star-fill text-warning"></i> {{ number_format($shipper->rating, 1) }}/5</span>
+                    <span><i class="bi bi-star-fill text-warning"></i> @number($shipper->rating, 1)/5</span>
                 </div>
                 <div class="d-flex justify-content-between mb-3">
                     <span class="text-muted">Tổng đơn hàng</span>
@@ -43,7 +43,7 @@
                 </div>
                 <div class="d-flex justify-content-between">
                     <span class="text-muted">Ngày tham gia</span>
-                    <span>{{ $shipper->created_at->format('d/m/Y') }}</span>
+                    <span>@date($shipper->created_at)</span>
                 </div>
             </div>
         </div>
@@ -119,7 +119,7 @@
                                 <td><a href="{{ route('admin.orders.show', $order) }}">{{ $order->order_number }}</a></td>
                                 <td>{{ $order->customer->name ?? '-' }}</td>
                                 <td><x-badge :status="$order->status" /></td>
-                                <td>{{ $order->created_at->format('d/m/Y H:i') }}</td>
+                                <td>@datetime($order->created_at)</td>
                             </tr>
                             @empty
                             <tr>

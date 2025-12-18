@@ -43,11 +43,11 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between mb-3">
                     <span class="text-muted">Giá bán</span>
-                    <span class="fw-bold text-primary fs-5">{{ number_format($product->price, 0, ',', '.') }}đ</span>
+                    <span class="fw-bold text-primary fs-5">@currency($product->price)</span>
                 </div>
                 <div class="d-flex justify-content-between mb-3">
                     <span class="text-muted">Giá vốn</span>
-                    <span>{{ number_format($product->cost ?? 0, 0, ',', '.') }}đ</span>
+                    <span>@currency($product->cost ?? 0)</span>
                 </div>
                 <hr>
                 <div class="d-flex justify-content-between mb-3">
@@ -99,11 +99,11 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label text-muted small">Ngày tạo</label>
-                        <p class="mb-0">{{ $product->created_at->format('d/m/Y H:i') }}</p>
+                        <p class="mb-0">@datetime($product->created_at)</p>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label text-muted small">Cập nhật lần cuối</label>
-                        <p class="mb-0">{{ $product->updated_at->format('d/m/Y H:i') }}</p>
+                        <p class="mb-0">@datetime($product->updated_at)</p>
                     </div>
                 </div>
             </div>
@@ -131,8 +131,8 @@
                                 <td><a href="{{ route('admin.orders.show', $item->order) }}">{{ $item->order->order_number }}</a></td>
                                 <td>{{ $item->order->customer->name ?? '-' }}</td>
                                 <td class="text-center">{{ $item->quantity }}</td>
-                                <td class="text-end">{{ number_format($item->price, 0, ',', '.') }}đ</td>
-                                <td>{{ $item->created_at->format('d/m/Y') }}</td>
+                                <td class="text-end">@currency($item->price)</td>
+                                <td>@date($item->created_at)</td>
                             </tr>
                             @empty
                             <tr>

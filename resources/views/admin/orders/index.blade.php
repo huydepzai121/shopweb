@@ -91,9 +91,9 @@
                                 <span class="text-muted">Chưa gán</span>
                             @endif
                         </td>
-                        <td class="text-end fw-medium">{{ number_format($order->total, 0, ',', '.') }}đ</td>
+                        <td class="text-end fw-medium">@currency($order->total)</td>
                         <td><x-badge :status="$order->status" /></td>
-                        <td>{{ $order->created_at->format('d/m/Y H:i') }}</td>
+                        <td>@datetime($order->created_at)</td>
                         <td class="text-end">
                             <div class="btn-group btn-group-sm">
                                 <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-outline-info" title="Xem">

@@ -43,11 +43,11 @@
                 </div>
                 <div class="d-flex justify-content-between mb-3">
                     <span class="text-muted">Tổng chi tiêu</span>
-                    <span class="fw-bold text-success">{{ number_format($customer->total_spent, 0, ',', '.') }}đ</span>
+                    <span class="fw-bold text-success">@currency($customer->total_spent)</span>
                 </div>
                 <div class="d-flex justify-content-between">
                     <span class="text-muted">Ngày đăng ký</span>
-                    <span>{{ $customer->created_at->format('d/m/Y') }}</span>
+                    <span>@date($customer->created_at)</span>
                 </div>
             </div>
         </div>
@@ -102,9 +102,9 @@
                             @forelse($customer->orders->take(10) as $order)
                             <tr>
                                 <td><a href="{{ route('admin.orders.show', $order) }}">{{ $order->order_number }}</a></td>
-                                <td class="fw-medium">{{ number_format($order->total, 0, ',', '.') }}đ</td>
+                                <td class="fw-medium">@currency($order->total)</td>
                                 <td><x-badge :status="$order->status" /></td>
-                                <td>{{ $order->created_at->format('d/m/Y H:i') }}</td>
+                                <td>@datetime($order->created_at)</td>
                             </tr>
                             @empty
                             <tr>

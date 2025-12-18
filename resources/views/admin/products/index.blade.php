@@ -82,7 +82,7 @@
                             </a>
                         </td>
                         <td>{{ $product->category ?? '-' }}</td>
-                        <td class="text-end fw-medium">{{ number_format($product->price, 0, ',', '.') }}đ</td>
+                        <td class="text-end fw-medium">@currency($product->price)</td>
                         <td class="text-center">
                             @if($product->quantity <= 0)
                                 <span class="badge bg-danger">Hết hàng</span>
