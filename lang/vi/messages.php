@@ -19,6 +19,13 @@ return [
     'reset_password' => 'Đặt lại mật khẩu',
     'send_reset_link' => 'Gửi liên kết đặt lại',
     'already_registered' => 'Đã có tài khoản?',
+    'dont_have_account' => 'Chưa có tài khoản?',
+    'register_now' => 'Đăng ký ngay',
+    'login_now' => 'Đăng nhập ngay',
+    'back_to_login' => 'Quay lại đăng nhập',
+    'welcome_back' => 'Chào mừng trở lại',
+    'login_subtitle' => 'Đăng nhập để tiếp tục quản lý hệ thống',
+    'all_rights_reserved' => 'Bảo lưu mọi quyền',
     'name' => 'Họ tên',
 
     // Messages
