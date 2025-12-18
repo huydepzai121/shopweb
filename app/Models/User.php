@@ -23,7 +23,9 @@ class User extends Authenticatable
         'phone',
         'address',
         'avatar',
-        'status',
+        'role',
+        'is_active',
+        'last_login_at',
         'locale',
     ];
 
@@ -36,7 +38,9 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'last_login_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 
@@ -67,7 +71,7 @@ class User extends Authenticatable
 
     public function scopeActive($query)
     {
-        return $query->where('status', 'active');
+        return $query->where('is_active', true);
     }
 
     public function scopeForTenant($query, string $tenantId)
@@ -77,11 +81,21 @@ class User extends Authenticatable
 
     public function isActive(): bool
     {
-        return $this->status === 'active';
+        return $this->is_active === true;
     }
 
-    public function isSuspended(): bool
+    public function isAdmin(): bool
     {
-        return $this->status === 'suspended';
+        return $this->role === 'admin';
+    }
+
+    public function isManager(): bool
+    {
+        return $this->role === 'manager';
+    }
+
+    public function isStaff(): bool
+    {
+        return $this->role === 'staff';
     }
 }

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreUserRequest;
+use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -10,9 +12,35 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $users = User::with('roles')->paginate(15);
+        $query = User::query();
+
+        // Search by name, email
+        if ($search = $request->input('search')) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter by is_active
+        if ($request->has('is_active') && $request->input('is_active') !== '') {
+            $query->where('is_active', $request->boolean('is_active'));
+        }
+
+        // Filter by role
+        if ($role = $request->input('role')) {
+            $query->where('role', $role);
+        }
+
+        // Sorting
+        $sortField = $request->input('sort', 'created_at');
+        $sortDirection = $request->input('direction', 'desc');
+        $query->orderBy($sortField, $sortDirection);
+
+        $users = $query->paginate(15)->withQueryString();
+
         return view('admin.users.index', compact('users'));
     }
 
@@ -21,16 +49,13 @@ class UserController extends Controller
         return view('admin.users.create');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreUserRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|min:8|confirmed',
-        ]);
+        $data = $request->validated();
+        $data['tenant_id'] = current_tenant_id();
+        $data['password'] = bcrypt($data['password']);
 
-        $validated['password'] = bcrypt($validated['password']);
-        User::create($validated);
+        User::create($data);
 
         return redirect()->route('admin.users.index')
             ->with('success', 'Người dùng đã được tạo thành công.');
@@ -46,19 +71,17 @@ class UserController extends Controller
         return view('admin.users.edit', compact('user'));
     }
 
-    public function update(Request $request, User $user): RedirectResponse
+    public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $user->id,
-        ]);
+        $data = $request->validated();
 
-        if ($request->filled('password')) {
-            $request->validate(['password' => 'min:8|confirmed']);
-            $validated['password'] = bcrypt($request->password);
+        if (!empty($data['password'])) {
+            $data['password'] = bcrypt($data['password']);
+        } else {
+            unset($data['password']);
         }
 
-        $user->update($validated);
+        $user->update($data);
 
         return redirect()->route('admin.users.index')
             ->with('success', 'Người dùng đã được cập nhật thành công.');
@@ -66,6 +89,11 @@ class UserController extends Controller
 
     public function destroy(User $user): RedirectResponse
     {
+        if ($user->id === auth()->id()) {
+            return redirect()->route('admin.users.index')
+                ->with('error', 'Không thể xóa tài khoản của chính mình.');
+        }
+
         $user->delete();
 
         return redirect()->route('admin.users.index')

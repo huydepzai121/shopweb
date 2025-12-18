@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreCustomerRequest;
+use App\Http\Requests\Admin\UpdateCustomerRequest;
 use App\Models\Customer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -10,9 +12,36 @@ use Illuminate\View\View;
 
 class CustomerController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $customers = Customer::paginate(15);
+        $query = Customer::query();
+
+        // Search by name, phone, email
+        if ($search = $request->input('search')) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter by type
+        if ($type = $request->input('type')) {
+            $query->where('type', $type);
+        }
+
+        // Filter by city
+        if ($city = $request->input('city')) {
+            $query->where('city', $city);
+        }
+
+        // Sorting
+        $sortField = $request->input('sort', 'created_at');
+        $sortDirection = $request->input('direction', 'desc');
+        $query->orderBy($sortField, $sortDirection);
+
+        $customers = $query->paginate(15)->withQueryString();
+
         return view('admin.customers.index', compact('customers'));
     }
 
@@ -21,16 +50,13 @@ class CustomerController extends Controller
         return view('admin.customers.create');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreCustomerRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'nullable|email|unique:customers',
-            'phone' => 'required|string|max:20',
-            'address' => 'nullable|string|max:500',
-        ]);
+        $data = $request->validated();
+        $data['tenant_id'] = current_tenant_id();
+        $data['code'] = $this->generateCode();
 
-        Customer::create($validated);
+        Customer::create($data);
 
         return redirect()->route('admin.customers.index')
             ->with('success', 'Khách hàng đã được tạo thành công.');
@@ -47,16 +73,9 @@ class CustomerController extends Controller
         return view('admin.customers.edit', compact('customer'));
     }
 
-    public function update(Request $request, Customer $customer): RedirectResponse
+    public function update(UpdateCustomerRequest $request, Customer $customer): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'nullable|email|unique:customers,email,' . $customer->id,
-            'phone' => 'required|string|max:20',
-            'address' => 'nullable|string|max:500',
-        ]);
-
-        $customer->update($validated);
+        $customer->update($request->validated());
 
         return redirect()->route('admin.customers.index')
             ->with('success', 'Khách hàng đã được cập nhật thành công.');
@@ -68,6 +87,13 @@ class CustomerController extends Controller
 
         return redirect()->route('admin.customers.index')
             ->with('success', 'Khách hàng đã được xóa thành công.');
+    }
+
+    private function generateCode(): string
+    {
+        $lastCustomer = Customer::orderBy('id', 'desc')->first();
+        $nextId = $lastCustomer ? $lastCustomer->id + 1 : 1;
+        return 'KH' . str_pad($nextId, 6, '0', STR_PAD_LEFT);
     }
 }
 

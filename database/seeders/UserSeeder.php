@@ -16,7 +16,8 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Super Admin',
                 'password' => Hash::make('password'),
-                'status' => 'active',
+                'role' => 'admin',
+                'is_active' => true,
                 'locale' => 'vi',
             ]
         );
@@ -30,7 +31,8 @@ class UserSeeder extends Seeder
                 'name' => 'Demo Admin',
                 'password' => Hash::make('password'),
                 'phone' => '0901234567',
-                'status' => 'active',
+                'role' => 'admin',
+                'is_active' => true,
                 'locale' => 'vi',
             ]
         );
@@ -43,7 +45,8 @@ class UserSeeder extends Seeder
                 'name' => 'Nguyễn Văn Quản Lý',
                 'password' => Hash::make('password'),
                 'phone' => '0901234568',
-                'status' => 'active',
+                'role' => 'manager',
+                'is_active' => true,
                 'locale' => 'vi',
             ]
         );
@@ -56,7 +59,8 @@ class UserSeeder extends Seeder
                 'name' => 'Trần Thị Nhân Viên',
                 'password' => Hash::make('password'),
                 'phone' => '0901234569',
-                'status' => 'active',
+                'role' => 'staff',
+                'is_active' => true,
                 'locale' => 'vi',
             ]
         );
@@ -70,7 +74,8 @@ class UserSeeder extends Seeder
                 'name' => 'ACME Admin',
                 'password' => Hash::make('password'),
                 'phone' => '0909876543',
-                'status' => 'active',
+                'role' => 'admin',
+                'is_active' => true,
                 'locale' => 'vi',
             ]
         );
