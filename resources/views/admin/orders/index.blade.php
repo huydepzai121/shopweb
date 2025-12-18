@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="h3 mb-0">{{ __('messages.manage_orders') }}</h1>
     <a href="{{ route('admin.orders.create') }}" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i> {{ __('messages.create_order') }}
+        <i class="fa-solid fa-plus me-1"></i> {{ __('messages.create_order') }}
     </a>
 </div>
 
@@ -41,12 +41,12 @@
             </div>
             <div class="col-md-1">
                 <button type="submit" class="btn btn-outline-primary w-100">
-                    <i class="bi bi-search"></i>
+                    <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
             </div>
             <div class="col-md-1">
                 <a href="{{ route('admin.orders.index') }}" class="btn btn-outline-secondary w-100">
-                    <i class="bi bi-x-lg"></i>
+                    <i class="fa-solid fa-xmark"></i>
                 </a>
             </div>
         </form>
@@ -97,16 +97,16 @@
                         <td class="text-end">
                             <div class="btn-group btn-group-sm">
                                 <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-outline-info" title="{{ __('messages.view') }}">
-                                    <i class="bi bi-eye"></i>
+                                    <i class="fa-solid fa-eye"></i>
                                 </a>
                                 <a href="{{ route('admin.orders.edit', $order) }}" class="btn btn-outline-primary" title="{{ __('messages.edit') }}">
-                                    <i class="bi bi-pencil"></i>
+                                    <i class="fa-solid fa-pen-to-square"></i>
                                 </a>
                                 <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" class="d-inline" onsubmit="return confirm('{{ __('messages.confirm_delete_order') }}')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-outline-danger" title="{{ __('messages.delete') }}">
-                                        <i class="bi bi-trash"></i>
+                                        <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </form>
                             </div>
@@ -115,7 +115,7 @@
                     @empty
                     <tr>
                         <td colspan="7" class="text-center py-4 text-muted">
-                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            <i class="fa-solid fa-inbox fs-1 d-block mb-2"></i>
                             {{ __('messages.no_order_data') }}
                         </td>
                     </tr>

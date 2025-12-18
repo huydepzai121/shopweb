@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="h3 mb-0">{{ __('messages.manage_customers') }}</h1>
     <a href="{{ route('admin.customers.create') }}" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i> {{ __('messages.add_customer') }}
+        <i class="fa-solid fa-plus me-1"></i> {{ __('messages.add_customer') }}
     </a>
 </div>
 
@@ -29,12 +29,12 @@
             </div>
             <div class="col-md-2">
                 <button type="submit" class="btn btn-outline-primary w-100">
-                    <i class="bi bi-search me-1"></i> {{ __('messages.search') }}
+                    <i class="fa-solid fa-magnifying-glass me-1"></i> {{ __('messages.search') }}
                 </button>
             </div>
             <div class="col-md-2">
                 <a href="{{ route('admin.customers.index') }}" class="btn btn-outline-secondary w-100">
-                    <i class="bi bi-x-lg me-1"></i> {{ __('messages.clear_filter') }}
+                    <i class="fa-solid fa-xmark me-1"></i> {{ __('messages.clear_filter') }}
                 </a>
             </div>
         </form>
@@ -81,16 +81,16 @@
                         <td class="text-end">
                             <div class="btn-group btn-group-sm">
                                 <a href="{{ route('admin.customers.show', $customer) }}" class="btn btn-outline-info" title="{{ __('messages.view') }}">
-                                    <i class="bi bi-eye"></i> Xem
+                                    <i class="fa-solid fa-eye"></i> Xem
                                 </a>
                                 <a href="{{ route('admin.customers.edit', $customer) }}" class="btn btn-outline-primary" title="{{ __('messages.edit') }}">
-                                    <i class="bi bi-pencil"></i> Sửa
+                                    <i class="fa-solid fa-pen-to-square"></i> Sửa
                                 </a>
                                 <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}" class="d-inline" onsubmit="return confirm('{{ __('messages.confirm_delete_customer') }}')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-outline-danger" title="{{ __('messages.delete') }}">
-                                        <i class="bi bi-trash"></i> Xóa
+                                        <i class="fa-solid fa-trash"></i> Xóa
                                     </button>
                                 </form>
                             </div>
@@ -99,7 +99,7 @@
                     @empty
                     <tr>
                         <td colspan="8" class="text-center py-4 text-muted">
-                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            <i class="fa-solid fa-inbox fs-1 d-block mb-2"></i>
                             {{ __('messages.no_customer_data') }}
                         </td>
                     </tr>

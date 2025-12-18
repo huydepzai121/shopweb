@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="h3 mb-0">{{ __('messages.manage_products') }}</h1>
     <a href="{{ route('admin.products.create') }}" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i> {{ __('messages.add_product') }}
+        <i class="fa-solid fa-plus me-1"></i> {{ __('messages.add_product') }}
     </a>
 </div>
 
@@ -34,12 +34,12 @@
             </div>
             <div class="col-md-2">
                 <button type="submit" class="btn btn-outline-primary w-100">
-                    <i class="bi bi-search me-1"></i> {{ __('messages.search') }}
+                    <i class="fa-solid fa-magnifying-glass me-1"></i> {{ __('messages.search') }}
                 </button>
             </div>
             <div class="col-md-2">
                 <a href="{{ route('admin.products.index') }}" class="btn btn-outline-secondary w-100">
-                    <i class="bi bi-x-lg me-1"></i> {{ __('messages.clear_filter') }}
+                    <i class="fa-solid fa-xmark me-1"></i> {{ __('messages.clear_filter') }}
                 </a>
             </div>
         </form>
@@ -71,7 +71,7 @@
                                 <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" class="rounded" style="width: 40px; height: 40px; object-fit: cover;">
                             @else
                                 <div class="bg-light rounded d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                                    <i class="bi bi-image text-muted"></i>
+                                    <i class="fa-solid fa-image text-muted"></i>
                                 </div>
                             @endif
                         </td>
@@ -102,16 +102,16 @@
                         <td class="text-end">
                             <div class="btn-group btn-group-sm">
                                 <a href="{{ route('admin.products.show', $product) }}" class="btn btn-outline-info" title="{{ __('messages.view') }}">
-                                    <i class="bi bi-eye"></i> Xem 
+                                    <i class="fa-solid fa-eye"></i> Xem
                                 </a>
                                 <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-outline-primary" title="{{ __('messages.edit') }}">
-                                    <i class="bi bi-pencil"></i> Sửa
+                                    <i class="fa-solid fa-pen-to-square"></i> Sửa
                                 </a>
                                 <form method="POST" action="{{ route('admin.products.destroy', $product) }}" class="d-inline" onsubmit="return confirm('{{ __('messages.confirm_delete_product') }}')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-outline-danger" title="{{ __('messages.delete') }}">
-                                        <i class="bi bi-trash"></i> Xóa
+                                        <i class="fa-solid fa-trash"></i> Xóa
                                     </button>
                                 </form>
                             </div>
@@ -120,7 +120,7 @@
                     @empty
                     <tr>
                         <td colspan="8" class="text-center py-4 text-muted">
-                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            <i class="fa-solid fa-inbox fs-1 d-block mb-2"></i>
                             {{ __('messages.no_product_data') }}
                         </td>
                     </tr>
