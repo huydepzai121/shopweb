@@ -3,6 +3,7 @@
 return [
     // Navigation
     'dashboard' => 'Bảng điều khiển',
+    'overview' => 'Tổng quan',
     'profile' => 'Hồ sơ',
     'logout' => 'Đăng xuất',
     'login' => 'Đăng nhập',
@@ -27,6 +28,8 @@ return [
     'login_subtitle' => 'Đăng nhập để tiếp tục quản lý hệ thống',
     'all_rights_reserved' => 'Bảo lưu mọi quyền',
     'name' => 'Họ tên',
+    'full_name' => 'Họ và tên',
+    'user' => 'Người dùng',
 
     // Messages
     'forgot_password_message' => 'Quên mật khẩu? Không vấn đề. Chỉ cần cho chúng tôi biết địa chỉ email của bạn và chúng tôi sẽ gửi cho bạn liên kết đặt lại mật khẩu.',
@@ -34,12 +37,20 @@ return [
     'verify_email_message' => 'Cảm ơn bạn đã đăng ký! Trước khi bắt đầu, bạn có thể xác minh địa chỉ email bằng cách nhấp vào liên kết chúng tôi vừa gửi cho bạn? Nếu bạn không nhận được email, chúng tôi sẽ vui lòng gửi lại.',
     'verification_link_sent' => 'Một liên kết xác minh mới đã được gửi đến địa chỉ email bạn đã cung cấp khi đăng ký.',
     'resend_verification' => 'Gửi lại email xác minh',
+    'email_not_verified' => 'Email chưa được xác thực.',
+    'resend_verification_email' => 'Gửi lại email xác thực',
+    'verification_sent' => 'Đã gửi link xác thực mới đến email của bạn.',
+    'saved_successfully' => 'Đã lưu thành công',
+    'password_updated' => 'Đã cập nhật mật khẩu',
+    'password_requirements' => 'Tối thiểu 8 ký tự, bao gồm chữ hoa, chữ thường và số',
 
     // Buttons
     'confirm' => 'Xác nhận',
     'cancel' => 'Hủy',
     'save' => 'Lưu',
+    'save_changes' => 'Lưu thay đổi',
     'update' => 'Cập nhật',
+    'update_password' => 'Cập nhật mật khẩu',
     'delete' => 'Xóa',
     'create' => 'Tạo mới',
     'edit' => 'Chỉnh sửa',
@@ -52,12 +63,21 @@ return [
     // Profile
     'profile_information' => 'Thông tin hồ sơ',
     'profile_information_description' => 'Cập nhật thông tin hồ sơ và địa chỉ email của tài khoản.',
-    'update_password' => 'Cập nhật mật khẩu',
-    'update_password_description' => 'Đảm bảo tài khoản của bạn sử dụng mật khẩu dài, ngẫu nhiên để bảo mật.',
+    'personal_information' => 'Thông tin cá nhân',
+    'update_name_email' => 'Cập nhật tên và địa chỉ email của bạn',
+    'change_password' => 'Đổi mật khẩu',
+    'use_strong_password' => 'Sử dụng mật khẩu mạnh để bảo vệ tài khoản',
     'delete_account' => 'Xóa tài khoản',
     'delete_account_description' => 'Sau khi tài khoản bị xóa, tất cả tài nguyên và dữ liệu sẽ bị xóa vĩnh viễn.',
+    'delete_account_permanently' => 'Xóa vĩnh viễn tài khoản và tất cả dữ liệu',
     'delete_account_confirm' => 'Bạn có chắc chắn muốn xóa tài khoản? Sau khi xóa, tất cả tài nguyên và dữ liệu sẽ bị xóa vĩnh viễn. Vui lòng nhập mật khẩu để xác nhận.',
+    'delete_account_warning' => 'Khi tài khoản bị xóa, tất cả dữ liệu và tài nguyên sẽ bị xóa vĩnh viễn. Hãy tải xuống dữ liệu cần thiết trước khi thực hiện.',
+    'confirm_delete_account' => 'Xác nhận xóa tài khoản',
+    'enter_password_confirm' => 'Nhập mật khẩu để xác nhận',
+    'action_cannot_undone' => 'Hành động này không thể hoàn tác.',
     'saved' => 'Đã lưu.',
+    'days_active' => 'Ngày hoạt động',
+    'email_verified' => 'Email xác thực',
 
     // Errors
     'unauthorized' => 'Không có quyền truy cập.',
@@ -66,6 +86,7 @@ return [
     'server_error' => 'Lỗi máy chủ.',
     'tenant_inactive' => 'Tài khoản tenant đã bị vô hiệu hóa.',
     'tenant_not_found' => 'Không tìm thấy tenant.',
+    'warning' => 'Cảnh báo',
 
     // Status
     'active' => 'Hoạt động',
