@@ -6,6 +6,7 @@ use App\Traits\HasAuditFields;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -23,6 +24,7 @@ class User extends Authenticatable
         'phone',
         'address',
         'avatar',
+        'avatar_id',
         'role',
         'is_active',
         'last_login_at',
@@ -67,6 +69,29 @@ class User extends Authenticatable
     public function updatedRecords(): HasMany
     {
         return $this->hasMany(User::class, 'updated_by');
+    }
+
+    // Avatar relationship
+    public function avatarFile(): BelongsTo
+    {
+        return $this->belongsTo(File::class, 'avatar_id');
+    }
+
+    // All files attached to this user
+    public function files(): MorphMany
+    {
+        return $this->morphMany(File::class, 'fileable');
+    }
+
+    // Get avatar URL (from File model or fallback to DiceBear)
+    public function getAvatarUrlAttribute(): string
+    {
+        if ($this->avatarFile) {
+            return $this->avatarFile->url;
+        }
+
+        // Fallback to DiceBear avatar
+        return 'https://api.dicebear.com/7.x/avataaars/svg?seed=' . urlencode($this->email);
     }
 
     public function scopeActive($query)

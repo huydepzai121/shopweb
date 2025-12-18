@@ -101,6 +101,26 @@
     </div>
 
     <div class="col-lg-4">
+        {{-- Avatar Upload Card --}}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0">Ảnh đại diện</h6>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ $shipper->avatar_url }}" alt="{{ $shipper->name }}"
+                     class="rounded-circle mb-3 border"
+                     style="width: 120px; height: 120px; object-fit: cover;">
+
+                <x-file-upload
+                    name="avatar"
+                    label=""
+                    :currentImage="null"
+                    :uploadUrl="route('admin.files.upload.avatar', ['model' => 'shipper', 'id' => $shipper->id])"
+                    maxSize="2MB"
+                />
+            </div>
+        </div>
+
         <div class="card">
             <div class="card-header">
                 <h6 class="mb-0">Thông tin</h6>

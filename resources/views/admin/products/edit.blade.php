@@ -105,21 +105,20 @@
         <div class="col-lg-4">
             <div class="card mb-4">
                 <div class="card-header">
-                    <h6 class="mb-0">Hình ảnh</h6>
+                    <h6 class="mb-0">Hình ảnh sản phẩm</h6>
                 </div>
-                <div class="card-body">
-                    @if($product->image)
-                        <div class="mb-3 text-center">
-                            <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" class="img-fluid rounded" style="max-height: 150px;">
-                        </div>
-                    @endif
-                    <div class="mb-3">
-                        <input type="file" class="form-control @error('image') is-invalid @enderror" id="image" name="image" accept="image/*">
-                        @error('image')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                        <div class="form-text">Để trống nếu không muốn thay đổi.</div>
-                    </div>
+                <div class="card-body text-center">
+                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
+                         class="img-fluid rounded mb-3 border"
+                         style="max-height: 200px; max-width: 200px; object-fit: cover;">
+
+                    <x-file-upload
+                        name="product_image"
+                        label=""
+                        :currentImage="null"
+                        :uploadUrl="route('admin.files.upload.product', ['id' => $product->id])"
+                        maxSize="5MB"
+                    />
                 </div>
             </div>
 

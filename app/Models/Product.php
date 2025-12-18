@@ -5,7 +5,9 @@ namespace App\Models;
 use App\Traits\BelongsToTenant;
 use App\Traits\HasAuditFields;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
@@ -17,6 +19,7 @@ class Product extends Model
         'sku',
         'name',
         'description',
+        'image_id',
         'price',
         'cost',
         'quantity',
@@ -37,6 +40,29 @@ class Product extends Model
     public function orderItems(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    // Main product image relationship
+    public function imageFile(): BelongsTo
+    {
+        return $this->belongsTo(File::class, 'image_id');
+    }
+
+    // All files attached to this product (gallery)
+    public function files(): MorphMany
+    {
+        return $this->morphMany(File::class, 'fileable');
+    }
+
+    // Get product image URL (from File model or fallback to placeholder)
+    public function getImageUrlAttribute(): string
+    {
+        if ($this->imageFile) {
+            return $this->imageFile->url;
+        }
+
+        // Fallback to placeholder
+        return 'https://via.placeholder.com/200x200?text=' . urlencode($this->name);
     }
 
     public function scopeActive($query)

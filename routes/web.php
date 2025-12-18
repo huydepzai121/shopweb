@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FileUploadController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +24,14 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    // File upload routes
+    Route::post('/files/upload/avatar/{model}/{id}', [FileUploadController::class, 'uploadAvatar'])
+        ->name('files.upload.avatar');
+    Route::post('/files/upload/product/{id}', [FileUploadController::class, 'uploadProductImage'])
+        ->name('files.upload.product');
+    Route::delete('/files/{id}', [FileUploadController::class, 'destroy'])
+        ->name('files.destroy');
 
     // Users management
     Route::resource('users', \App\Http\Controllers\Admin\UserController::class)
