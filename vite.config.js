@@ -15,6 +15,7 @@ export default defineConfig({
         preprocessorOptions: {
             scss: {
                 api: 'modern-compiler',
+                silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'],
             },
         },
     },
