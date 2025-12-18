@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Product;
+use App\Models\User;
+
+class ProductPolicy
+{
+    public function viewAny(User $user): bool
+    {
+        return $user->hasPermissionTo('products.view');
+    }
+
+    public function view(User $user, Product $product): bool
+    {
+        if (! $user->hasPermissionTo('products.view')) {
+            return false;
+        }
+
+        return $user->hasRole('super-admin') || $user->tenant_id === $product->tenant_id;
+    }
+
+    public function create(User $user): bool
+    {
+        return $user->hasPermissionTo('products.create');
+    }
+
+    public function update(User $user, Product $product): bool
+    {
+        if (! $user->hasPermissionTo('products.edit')) {
+            return false;
+        }
+
+        return $user->hasRole('super-admin') || $user->tenant_id === $product->tenant_id;
+    }
+
+    public function delete(User $user, Product $product): bool
+    {
+        if (! $user->hasPermissionTo('products.delete')) {
+            return false;
+        }
+
+        return $user->hasRole('super-admin') || $user->tenant_id === $product->tenant_id;
+    }
+}
+

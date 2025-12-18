@@ -1,11 +1,7 @@
-import '../sass/app.scss';
-import * as bootstrap from 'bootstrap';
+import './bootstrap';
 
-// Bootstrap initialization
-window.bootstrap = bootstrap;
+import Alpine from 'alpinejs';
 
-// Initialize tooltips
-document.addEventListener('DOMContentLoaded', () => {
-    const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
-    tooltips.forEach(el => new bootstrap.Tooltip(el));
-});
+window.Alpine = Alpine;
+
+Alpine.start();
