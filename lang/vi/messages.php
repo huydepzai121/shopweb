@@ -59,6 +59,90 @@ return [
     'filter' => 'Lọc',
     'export' => 'Xuất',
     'import' => 'Nhập',
+    'view' => 'Xem',
+    'add' => 'Thêm',
+    'clear_filter' => 'Xóa lọc',
+    'actions' => 'Thao tác',
+
+    // Confirmations
+    'confirm_delete_shipper' => 'Bạn có chắc muốn xóa shipper này?',
+    'confirm_delete_user' => 'Bạn có chắc muốn xóa người dùng này?',
+    'confirm_delete_customer' => 'Bạn có chắc muốn xóa khách hàng này?',
+    'confirm_delete_product' => 'Bạn có chắc muốn xóa sản phẩm này?',
+    'confirm_delete_order' => 'Bạn có chắc muốn xóa đơn hàng này?',
+
+    // Table headers
+    'code' => 'Mã',
+    'shipper_name' => 'Tên Shipper',
+    'phone' => 'Số điện thoại',
+    'license_plate' => 'Biển số xe',
+    'status' => 'Trạng thái',
+    'rating' => 'Đánh giá',
+    'customer_code' => 'Mã KH',
+    'customer_name' => 'Tên Khách hàng',
+    'type' => 'Loại',
+    'city' => 'Thành phố',
+    'total_spent' => 'Tổng chi tiêu',
+    'image' => 'Ảnh',
+    'sku' => 'SKU',
+    'product_name' => 'Tên sản phẩm',
+    'category' => 'Danh mục',
+    'price' => 'Giá bán',
+    'stock' => 'Tồn kho',
+    'order_number' => 'Mã đơn',
+    'customer' => 'Khách hàng',
+    'shipper' => 'Shipper',
+    'total' => 'Tổng tiền',
+    'created_at' => 'Ngày tạo',
+    'role' => 'Vai trò',
+    'last_login' => 'Đăng nhập cuối',
+
+    // Page titles
+    'manage_shippers' => 'Quản lý Shipper',
+    'manage_users' => 'Quản lý Người dùng',
+    'manage_customers' => 'Quản lý Khách hàng',
+    'manage_products' => 'Quản lý Sản phẩm',
+    'manage_orders' => 'Quản lý Đơn hàng',
+    'add_shipper' => 'Thêm Shipper',
+    'add_user' => 'Thêm Người dùng',
+    'add_customer' => 'Thêm Khách hàng',
+    'add_product' => 'Thêm Sản phẩm',
+    'create_order' => 'Tạo Đơn hàng',
+
+    // Search placeholders
+    'search_by_name_phone_email' => 'Tìm theo tên, SĐT, email...',
+    'search_by_name_email' => 'Tìm theo tên, email...',
+    'search_by_name_sku' => 'Tìm theo tên, SKU...',
+    'search_order_customer' => 'Mã đơn, tên KH...',
+
+    // Filter options
+    'all_status' => '-- Trạng thái --',
+    'all_roles' => '-- Vai trò --',
+    'all_types' => '-- Loại KH --',
+    'all_categories' => '-- Danh mục --',
+    'all_shippers' => '-- Shipper --',
+    'from_date' => 'Từ ngày',
+
+    // Status options
+    'delivering' => 'Đang giao',
+    'on_leave' => 'Nghỉ phép',
+    'blocked' => 'Đã khóa',
+    'locked' => 'Khóa',
+    'selling' => 'Đang bán',
+    'stopped' => 'Ngừng bán',
+    'out_of_stock' => 'Hết hàng',
+    'not_assigned' => 'Chưa gán',
+
+    // Customer types
+    'individual' => 'Cá nhân',
+    'company' => 'Doanh nghiệp',
+
+    // Empty states
+    'no_shipper_data' => 'Không có dữ liệu shipper',
+    'no_user_data' => 'Không có dữ liệu người dùng',
+    'no_customer_data' => 'Không có dữ liệu khách hàng',
+    'no_product_data' => 'Không có dữ liệu sản phẩm',
+    'no_order_data' => 'Không có dữ liệu đơn hàng',
 
     // Profile
     'profile_information' => 'Thông tin hồ sơ',

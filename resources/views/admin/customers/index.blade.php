@@ -1,12 +1,12 @@
 @extends('layouts.admin')
 
-@section('title', 'Quản lý Khách hàng')
+@section('title', __('messages.manage_customers'))
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="h3 mb-0">Quản lý Khách hàng</h1>
+    <h1 class="h3 mb-0">{{ __('messages.manage_customers') }}</h1>
     <a href="{{ route('admin.customers.create') }}" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i> Thêm Khách hàng
+        <i class="bi bi-plus-lg me-1"></i> {{ __('messages.add_customer') }}
     </a>
 </div>
 
@@ -15,26 +15,26 @@
     <div class="card-body">
         <form method="GET" action="{{ route('admin.customers.index') }}" class="row g-3">
             <div class="col-md-4">
-                <input type="text" name="search" class="form-control" placeholder="Tìm theo tên, SĐT, email..." value="{{ request('search') }}">
+                <input type="text" name="search" class="form-control" placeholder="{{ __('messages.search_by_name_phone_email') }}" value="{{ request('search') }}">
             </div>
             <div class="col-md-2">
                 <select name="type" class="form-select">
-                    <option value="">-- Loại KH --</option>
-                    <option value="individual" @selected(request('type') === 'individual')>Cá nhân</option>
-                    <option value="company" @selected(request('type') === 'company')>Doanh nghiệp</option>
+                    <option value="">{{ __('messages.all_types') }}</option>
+                    <option value="individual" @selected(request('type') === 'individual')>{{ __('messages.individual') }}</option>
+                    <option value="company" @selected(request('type') === 'company')>{{ __('messages.company') }}</option>
                 </select>
             </div>
             <div class="col-md-2">
-                <input type="text" name="city" class="form-control" placeholder="Thành phố" value="{{ request('city') }}">
+                <input type="text" name="city" class="form-control" placeholder="{{ __('messages.city') }}" value="{{ request('city') }}">
             </div>
             <div class="col-md-2">
                 <button type="submit" class="btn btn-outline-primary w-100">
-                    <i class="bi bi-search me-1"></i> Tìm kiếm
+                    <i class="bi bi-search me-1"></i> {{ __('messages.search') }}
                 </button>
             </div>
             <div class="col-md-2">
                 <a href="{{ route('admin.customers.index') }}" class="btn btn-outline-secondary w-100">
-                    <i class="bi bi-x-lg me-1"></i> Xóa lọc
+                    <i class="bi bi-x-lg me-1"></i> {{ __('messages.clear_filter') }}
                 </a>
             </div>
         </form>
@@ -48,14 +48,14 @@
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>Mã KH</th>
-                        <th>Tên Khách hàng</th>
-                        <th>Số điện thoại</th>
-                        <th>Email</th>
-                        <th>Loại</th>
-                        <th>Thành phố</th>
-                        <th>Tổng chi tiêu</th>
-                        <th class="text-end">Thao tác</th>
+                        <th>{{ __('messages.customer_code') }}</th>
+                        <th>{{ __('messages.customer_name') }}</th>
+                        <th>{{ __('messages.phone') }}</th>
+                        <th>{{ __('messages.email') }}</th>
+                        <th>{{ __('messages.type') }}</th>
+                        <th>{{ __('messages.city') }}</th>
+                        <th>{{ __('messages.total_spent') }}</th>
+                        <th class="text-end">{{ __('messages.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -71,26 +71,26 @@
                         <td>{{ $customer->email ?? '-' }}</td>
                         <td>
                             @if($customer->type === 'company')
-                                <span class="badge bg-info">Doanh nghiệp</span>
+                                <span class="badge bg-info">{{ __('messages.company') }}</span>
                             @else
-                                <span class="badge bg-secondary">Cá nhân</span>
+                                <span class="badge bg-secondary">{{ __('messages.individual') }}</span>
                             @endif
                         </td>
                         <td>{{ $customer->city ?? '-' }}</td>
                         <td class="fw-medium">{{ number_format($customer->total_spent, 0, ',', '.') }}đ</td>
                         <td class="text-end">
                             <div class="btn-group btn-group-sm">
-                                <a href="{{ route('admin.customers.show', $customer) }}" class="btn btn-outline-info" title="Xem">
-                                    <i class="bi bi-eye"></i>
+                                <a href="{{ route('admin.customers.show', $customer) }}" class="btn btn-outline-info" title="{{ __('messages.view') }}">
+                                    <i class="bi bi-eye"></i> Xem
                                 </a>
-                                <a href="{{ route('admin.customers.edit', $customer) }}" class="btn btn-outline-primary" title="Sửa">
-                                    <i class="bi bi-pencil"></i>
+                                <a href="{{ route('admin.customers.edit', $customer) }}" class="btn btn-outline-primary" title="{{ __('messages.edit') }}">
+                                    <i class="bi bi-pencil"></i> Sửa
                                 </a>
-                                <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa khách hàng này?')">
+                                <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}" class="d-inline" onsubmit="return confirm('{{ __('messages.confirm_delete_customer') }}')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-outline-danger" title="Xóa">
-                                        <i class="bi bi-trash"></i>
+                                    <button type="submit" class="btn btn-outline-danger" title="{{ __('messages.delete') }}">
+                                        <i class="bi bi-trash"></i> Xóa
                                     </button>
                                 </form>
                             </div>
@@ -100,7 +100,7 @@
                     <tr>
                         <td colspan="8" class="text-center py-4 text-muted">
                             <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-                            Không có dữ liệu khách hàng
+                            {{ __('messages.no_customer_data') }}
                         </td>
                     </tr>
                     @endforelse
