@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'permission' => \App\Http\Middleware\CheckPermission::class,
+            'tenant' => \App\Http\Middleware\TenantMiddleware::class,
             'tenant.aware' => \App\Http\Middleware\TenantAware::class,
             'super.admin' => \App\Http\Middleware\EnsureSuperAdmin::class,
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
@@ -21,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->web(append: [
+            \App\Http\Middleware\TenantMiddleware::class,
             \App\Http\Middleware\TenantAware::class,
         ]);
     })

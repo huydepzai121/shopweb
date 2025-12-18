@@ -57,6 +57,8 @@ return [
     'forbidden' => 'Bạn không có quyền thực hiện hành động này.',
     'not_found' => 'Không tìm thấy.',
     'server_error' => 'Lỗi máy chủ.',
+    'tenant_inactive' => 'Tài khoản tenant đã bị vô hiệu hóa.',
+    'tenant_not_found' => 'Không tìm thấy tenant.',
 
     // Status
     'active' => 'Hoạt động',
