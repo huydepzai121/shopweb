@@ -1,0 +1,169 @@
+// ============================================================
+// Custom Card Styles - Vietnamese Dashboard
+// ============================================================
+
+// Base card
+.card {
+  border: none;
+  box-shadow: $box-shadow-sm;
+  transition: box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    box-shadow: $box-shadow;
+  }
+}
+
+// Card header
+.card-header {
+  background-color: $white;
+  border-bottom: 1px solid $gray-100;
+  font-weight: $font-weight-semibold;
+  padding: 1rem 1.25rem;
+
+  &.card-header-primary {
+    background-color: $primary;
+    color: $white;
+    border-bottom: none;
+  }
+}
+
+// Card body
+.card-body {
+  padding: 1.25rem;
+}
+
+// Card footer
+.card-footer {
+  background-color: $gray-100;
+  border-top: 1px solid $gray-100;
+  padding: 0.75rem 1.25rem;
+}
+
+// Card title
+.card-title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  margin-bottom: 0.5rem;
+  color: $dark;
+}
+
+// Card subtitle
+.card-subtitle {
+  font-size: $font-size-sm;
+  color: $gray-500;
+  margin-bottom: 1rem;
+}
+
+// Card with no shadow
+.card-flat {
+  box-shadow: none;
+  border: 1px solid $gray-200;
+
+  &:hover {
+    box-shadow: none;
+  }
+}
+
+// Stat card (dashboard)
+.card-stat {
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .stat-icon {
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $border-radius-lg;
+    font-size: 1.25rem;
+
+    &.stat-icon-primary {
+      background-color: $primary-light;
+      color: $primary;
+    }
+
+    &.stat-icon-success {
+      background-color: $success-light;
+      color: $success;
+    }
+
+    &.stat-icon-warning {
+      background-color: $warning-light;
+      color: $warning;
+    }
+
+    &.stat-icon-danger {
+      background-color: $danger-light;
+      color: $danger;
+    }
+  }
+
+  .stat-value {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $dark;
+    line-height: 1.2;
+  }
+
+  .stat-label {
+    font-size: $font-size-sm;
+    color: $gray-500;
+  }
+
+  .stat-change {
+    font-size: $font-size-xs;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    &.stat-change-up {
+      color: $success;
+    }
+
+    &.stat-change-down {
+      color: $danger;
+    }
+  }
+}
+
+// Card actions
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+// Card list
+.card-list {
+  .card-list-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid $gray-100;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+// Clickable card
+.card-clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $box-shadow-lg;
+  }
+}
+
+// Card group
+.card-group-custom {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+

@@ -1,0 +1,218 @@
+// ============================================================
+// Admin Layout Styles
+// ============================================================
+
+// Admin Wrapper
+.admin-wrapper {
+  min-height: 100vh;
+}
+
+// Sidebar
+.admin-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1040;
+  transition: transform 0.3s ease;
+
+  @media (max-width: 991.98px) {
+    transform: translateX(-100%);
+
+    &.show {
+      transform: translateX(0);
+    }
+  }
+}
+
+.sidebar-nav {
+  .nav-link {
+    color: $gray-600;
+    font-size: $font-size-sm;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $primary;
+      background-color: rgba($primary, 0.05);
+    }
+
+    &.active {
+      color: $primary;
+      background-color: $primary-light;
+      border-left-color: $primary;
+      font-weight: $font-weight-medium;
+
+      .nav-icon {
+        color: $primary;
+      }
+    }
+  }
+
+  .nav-icon {
+    color: $gray-400;
+    transition: color 0.2s ease;
+  }
+
+  .nav-divider {
+    border-color: $gray-200;
+  }
+}
+
+// Main Content Area
+.admin-main {
+  margin-left: 260px;
+  min-height: 100vh;
+  background-color: $light;
+
+  @media (max-width: 991.98px) {
+    margin-left: 0;
+  }
+}
+
+// Header
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+
+  .breadcrumb {
+    font-size: $font-size-sm;
+
+    .breadcrumb-item {
+      a {
+        color: $gray-500;
+
+        &:hover {
+          color: $primary;
+        }
+      }
+
+      &.active {
+        color: $gray-700;
+      }
+    }
+  }
+}
+
+// Content Area
+.admin-content {
+  background-color: $light;
+}
+
+// Footer
+.admin-footer {
+  background-color: $white;
+}
+
+// Sidebar Overlay (Mobile)
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba($dark, 0.5);
+  z-index: 1030;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+// Light Background Colors
+.bg-primary-light {
+  background-color: $primary-light !important;
+}
+
+.bg-success-light {
+  background-color: $success-light !important;
+}
+
+.bg-danger-light {
+  background-color: $danger-light !important;
+}
+
+.bg-warning-light {
+  background-color: $warning-light !important;
+}
+
+.bg-info-light {
+  background-color: $info-light !important;
+}
+
+// Badge Dot Style
+.badge-dot {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0;
+  background: transparent !important;
+
+  .badge-dot-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+  }
+
+  &.bg-success .badge-dot-indicator {
+    background-color: $success;
+  }
+
+  &.bg-danger .badge-dot-indicator {
+    background-color: $danger;
+  }
+
+  &.bg-warning .badge-dot-indicator {
+    background-color: $warning;
+  }
+
+  &.bg-info .badge-dot-indicator {
+    background-color: $info;
+  }
+
+  &.bg-primary .badge-dot-indicator {
+    background-color: $primary;
+  }
+
+  &.bg-secondary .badge-dot-indicator {
+    background-color: $secondary;
+  }
+}
+
+// Badge Outline Style
+.badge-outline-primary {
+  background: transparent;
+  border: 1px solid $primary;
+  color: $primary;
+}
+
+.badge-outline-success {
+  background: transparent;
+  border: 1px solid $success;
+  color: $success;
+}
+
+.badge-outline-danger {
+  background: transparent;
+  border: 1px solid $danger;
+  color: $danger;
+}
+
+.badge-outline-warning {
+  background: transparent;
+  border: 1px solid $warning;
+  color: $warning;
+}
+
+.badge-outline-info {
+  background: transparent;
+  border: 1px solid $info;
+  color: $info;
+}
+

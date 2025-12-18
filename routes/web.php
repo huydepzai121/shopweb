@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -8,7 +9,7 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return redirect()->route('admin.dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth'])->group(function () {
@@ -21,44 +22,27 @@ Route::middleware(['auth'])->group(function () {
 // Admin routes - require authentication and admin access
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard
-    Route::get('/', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Users management
-    Route::middleware(['permission:users.view'])->group(function () {
-        Route::get('/users', function () {
-            return view('admin.users.index');
-        })->name('users.index');
-    });
+    Route::resource('users', \App\Http\Controllers\Admin\UserController::class)
+        ->middleware(['permission:users.view']);
 
     // Shippers management
-    Route::middleware(['permission:shippers.view'])->group(function () {
-        Route::get('/shippers', function () {
-            return view('admin.shippers.index');
-        })->name('shippers.index');
-    });
+    Route::resource('shippers', \App\Http\Controllers\Admin\ShipperController::class)
+        ->middleware(['permission:shippers.view']);
 
     // Customers management
-    Route::middleware(['permission:customers.view'])->group(function () {
-        Route::get('/customers', function () {
-            return view('admin.customers.index');
-        })->name('customers.index');
-    });
+    Route::resource('customers', \App\Http\Controllers\Admin\CustomerController::class)
+        ->middleware(['permission:customers.view']);
 
     // Products management
-    Route::middleware(['permission:products.view'])->group(function () {
-        Route::get('/products', function () {
-            return view('admin.products.index');
-        })->name('products.index');
-    });
+    Route::resource('products', \App\Http\Controllers\Admin\ProductController::class)
+        ->middleware(['permission:products.view']);
 
     // Orders management
-    Route::middleware(['permission:orders.view'])->group(function () {
-        Route::get('/orders', function () {
-            return view('admin.orders.index');
-        })->name('orders.index');
-    });
+    Route::resource('orders', \App\Http\Controllers\Admin\OrderController::class)
+        ->middleware(['permission:orders.view']);
 
     // Reports
     Route::middleware(['permission:reports.view'])->group(function () {

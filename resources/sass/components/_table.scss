@@ -1,2 +1,198 @@
-// Custom table styles
+// ============================================================
+// Custom Table Styles - Vietnamese Dashboard
+// ============================================================
 
+// Base table
+.table {
+  margin-bottom: 0;
+  font-size: $font-size-sm;
+  background-color: $white;
+
+  // Header
+  > thead {
+    > tr > th {
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+      font-size: $font-size-xs;
+      letter-spacing: 0.025em;
+      color: $gray-600;
+      border-bottom: 2px solid $gray-200;
+      padding: $table-cell-padding-y $table-cell-padding-x;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+  }
+
+  // Body
+  > tbody {
+    > tr {
+      > td {
+        padding: $table-cell-padding-y $table-cell-padding-x;
+        vertical-align: middle;
+        border-bottom: 1px solid $gray-100;
+      }
+
+      &:last-child > td {
+        border-bottom: none;
+      }
+
+      // Hover state
+      &:hover {
+        background-color: $gray-100;
+      }
+    }
+  }
+}
+
+// Responsive table wrapper
+.table-responsive {
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-sm;
+  overflow: hidden;
+  background-color: $white;
+}
+
+// Striped rows
+.table-striped {
+  > tbody > tr:nth-of-type(odd) {
+    background-color: rgba($primary, 0.02);
+  }
+}
+
+// Bordered table
+.table-bordered {
+  border: 1px solid $gray-200;
+
+  > thead > tr > th,
+  > tbody > tr > td {
+    border: 1px solid $gray-200;
+  }
+}
+
+// Small table
+.table-sm {
+  > thead > tr > th,
+  > tbody > tr > td {
+    padding: $table-cell-padding-y-sm $table-cell-padding-x-sm;
+  }
+}
+
+// Sortable header
+.table-sortable {
+  th[data-sort] {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: 1.5rem;
+
+    &::after {
+      content: "↕";
+      position: absolute;
+      right: 0.5rem;
+      color: $gray-400;
+      font-size: 0.75rem;
+    }
+
+    &.sort-asc::after {
+      content: "↑";
+      color: $primary;
+    }
+
+    &.sort-desc::after {
+      content: "↓";
+      color: $primary;
+    }
+
+    &:hover {
+      background-color: $gray-100;
+    }
+  }
+}
+
+// Table actions column
+.table-actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+// Status cell
+.table-status {
+  width: 1%;
+  white-space: nowrap;
+}
+
+// Checkbox column
+.table-checkbox {
+  width: 1%;
+  padding-right: 0 !important;
+}
+
+// Empty state
+.table-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: $gray-500;
+
+  .table-empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: $gray-300;
+  }
+
+  .table-empty-text {
+    font-size: $font-size-base;
+    margin-bottom: 0.5rem;
+  }
+
+  .table-empty-subtext {
+    font-size: $font-size-sm;
+    color: $gray-400;
+  }
+}
+
+// Data table container
+.data-table-container {
+  background-color: $white;
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-sm;
+  overflow: hidden;
+}
+
+// Table toolbar
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid $gray-100;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  .table-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .table-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+// Table footer (pagination)
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid $gray-100;
+  background-color: $gray-100;
+
+  .table-info {
+    font-size: $font-size-sm;
+    color: $gray-500;
+  }
+}

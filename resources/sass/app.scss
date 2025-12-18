@@ -1,21 +1,184 @@
-// Font
+// ============================================================
+// Main SCSS Entry - Vietnamese Dashboard
+// ============================================================
+
+// Google Fonts - Inter
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-// Custom variables (before Bootstrap)
-$primary: #2E7AE6;
-$success: #10B981;
-$warning: #F59E0B;
-$danger: #EF4444;
-$info: #3B82F6;
+// Custom variables (MUST be before Bootstrap imports)
+@import "variables";
 
-$font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-$spacer: 0.5rem; // 8px base
+// ===== BOOTSTRAP CORE (order matters!) =====
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
 
-// Bootstrap
-@import "bootstrap/scss/bootstrap";
+// ===== BOOTSTRAP ROOT & REBOOT =====
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
 
-// Custom components
+// ===== TYPOGRAPHY =====
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+
+// ===== LAYOUT =====
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+
+// ===== COMPONENTS =====
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/pagination";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/progress";
+@import "bootstrap/scss/list-group";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/toasts";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/tooltip";
+@import "bootstrap/scss/popover";
+@import "bootstrap/scss/spinners";
+@import "bootstrap/scss/offcanvas";
+@import "bootstrap/scss/placeholders";
+
+// ===== HELPERS & UTILITIES =====
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
+
+// ===== CUSTOM COMPONENTS =====
+@import "components/buttons";
 @import "components/table";
 @import "components/form";
 @import "components/badge";
+@import "components/cards";
+@import "components/admin";
+
+// ===== CUSTOM UTILITIES =====
+@import "utilities/spacing";
+@import "utilities/colors";
+
+// ===== GLOBAL STYLES =====
+:root {
+  --color-primary: #{$primary};
+  --color-primary-light: #{$primary-light};
+  --color-primary-dark: #{$primary-dark};
+  --color-success: #{$success};
+  --color-danger: #{$danger};
+  --color-warning: #{$warning};
+  --color-info: #{$info};
+  --shadow-sm: #{$box-shadow-sm};
+  --shadow-md: #{$box-shadow};
+  --shadow-lg: #{$box-shadow-lg};
+  --radius-sm: #{$border-radius-sm};
+  --radius-md: #{$border-radius};
+  --radius-lg: #{$border-radius-lg};
+}
+
+html {
+  font-size: $font-size-root;
+}
+
+body {
+  background-color: $light;
+  font-family: $font-family-base;
+  color: $dark;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Links
+a {
+  color: $primary;
+  text-decoration: none;
+  transition: color 0.15s ease-in-out;
+
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+// Remove underline from buttons and nav links
+.btn,
+.nav-link,
+.dropdown-item {
+  text-decoration: none !important;
+}
+
+// Selection color
+::selection {
+  background-color: rgba($primary, 0.2);
+  color: $dark;
+}
+
+// Scrollbar styling
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $gray-300;
+  border-radius: $border-radius-pill;
+
+  &:hover {
+    background: $gray-400;
+  }
+}
+
+// Focus visible outline
+:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+// Page wrapper
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// Main content area
+.main-content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+// Section spacing
+.section {
+  margin-bottom: 2rem;
+}
+
+// Page header
+.page-header {
+  margin-bottom: 1.5rem;
+
+  h1, .h1 {
+    margin-bottom: 0.25rem;
+  }
+
+  .page-description {
+    color: $gray-500;
+    font-size: $font-size-sm;
+  }
+}
 

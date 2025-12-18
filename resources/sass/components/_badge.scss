@@ -1,2 +1,164 @@
-// Custom badge styles
+// ============================================================
+// Custom Badge Styles - Vietnamese Dashboard
+// ============================================================
 
+// Base badge
+.badge {
+  font-weight: $font-weight-medium;
+  letter-spacing: 0.01em;
+}
+
+// Soft/Light variants
+.badge-soft-primary {
+  background-color: $primary-light;
+  color: $primary;
+}
+
+.badge-soft-success {
+  background-color: $success-light;
+  color: darken($success, 10%);
+}
+
+.badge-soft-danger {
+  background-color: $danger-light;
+  color: darken($danger, 10%);
+}
+
+.badge-soft-warning {
+  background-color: $warning-light;
+  color: darken($warning, 15%);
+}
+
+.badge-soft-info {
+  background-color: $info-light;
+  color: darken($info, 10%);
+}
+
+.badge-soft-secondary {
+  background-color: $gray-100;
+  color: $gray-600;
+}
+
+// Dot indicator badge
+.badge-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+
+  &::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}
+
+// Status badges (Vietnamese)
+.badge-status {
+  font-size: $font-size-xs;
+  padding: 0.25em 0.5em;
+  border-radius: $border-radius-sm;
+}
+
+// Order status badges
+.badge-status-pending {
+  @extend .badge-soft-warning;
+}
+
+.badge-status-confirmed {
+  @extend .badge-soft-info;
+}
+
+.badge-status-processing {
+  @extend .badge-soft-primary;
+}
+
+.badge-status-shipping {
+  background-color: #EDE9FE;
+  color: #7C3AED;
+}
+
+.badge-status-delivered {
+  @extend .badge-soft-success;
+}
+
+.badge-status-cancelled {
+  @extend .badge-soft-danger;
+}
+
+.badge-status-returned {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+// Active/Inactive status
+.badge-active {
+  @extend .badge-soft-success;
+}
+
+.badge-inactive {
+  @extend .badge-soft-secondary;
+}
+
+// Pill badge
+.badge-pill {
+  border-radius: $border-radius-pill;
+  padding-left: 0.75em;
+  padding-right: 0.75em;
+}
+
+// Count badge (notification)
+.badge-count {
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.375rem;
+  font-size: 0.625rem;
+  font-weight: $font-weight-semibold;
+  line-height: 1.25rem;
+  text-align: center;
+  border-radius: $border-radius-pill;
+}
+
+// Badge with icon
+.badge-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  svg, i {
+    width: 0.875em;
+    height: 0.875em;
+  }
+}
+
+// Outline badges
+.badge-outline-primary {
+  background-color: transparent;
+  border: 1px solid $primary;
+  color: $primary;
+}
+
+.badge-outline-success {
+  background-color: transparent;
+  border: 1px solid $success;
+  color: $success;
+}
+
+.badge-outline-danger {
+  background-color: transparent;
+  border: 1px solid $danger;
+  color: $danger;
+}
+
+.badge-outline-warning {
+  background-color: transparent;
+  border: 1px solid $warning;
+  color: $warning;
+}
+
+// Large badge
+.badge-lg {
+  font-size: $font-size-sm;
+  padding: 0.5em 0.75em;
+}
